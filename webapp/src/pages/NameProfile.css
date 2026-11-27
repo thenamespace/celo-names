@@ -305,6 +305,49 @@
   line-height: 1.6;
 }
 
+/* Custom Records: keys can be long (e.g. agent-registration[<erc7930>][<id>]),
+   so each record gets a full-width row and both lines wrap instead of
+   stretching the card. */
+.custom-records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.custom-record-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  align-items: start;
+  padding: 0.625rem 1rem;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+}
+
+.custom-record-key,
+.custom-record-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.custom-record-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.custom-record-value {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.custom-record-row .copy-icon-button {
+  padding-top: 2px;
+}
+
 /* Copy Button */
 .copy-icon-button {
   background: none;
