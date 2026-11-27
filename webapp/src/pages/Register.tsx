@@ -955,7 +955,7 @@ function RegisterNew() {
       </div>
 
       {/* Select Records Modal */}
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} className="records-modal">
         <SelectRecordsForm
           records={records}
           onRecordsUpdated={(updatedRecords: EnsRecords) => {
@@ -963,8 +963,7 @@ function RegisterNew() {
           }}
         />
         <div
-          className="p-2 pt-0"
-          style={{ background: "#f4f4f4", gap: "7px", display: "flex" }}
+          className="records-modal-actions p-2 pt-0"
         >
           <Button
             onClick={() => handleRecordsCancel()}

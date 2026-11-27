@@ -167,14 +167,13 @@ export default function UpdateRecordsModal({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <Modal isOpen={isOpen} onClose={onClose} className="records-modal">
       <SelectRecordsForm
         records={ensRecords}
         onRecordsUpdated={onRecordsUpdated}
       />
       <div
-        className="p-2 pt-0"
-        style={{ background: "#f4f4f4", gap: "7px", display: "flex" }}
+        className="records-modal-actions p-2 pt-0"
       >
         <Button
           onClick={handleCancel}
