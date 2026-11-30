@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect, useMemo } from "react";
 import { normalize } from "viem/ens";
 import { useAccount, useSwitchChain, usePublicClient } from "wagmi";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Plus, CheckCircle } from "lucide-react";
 import { toast } from "react-toastify";
 import { ContractFunctionExecutionError, zeroHash, type Hash } from "viem";
@@ -217,6 +217,17 @@ function RegisterNew() {
     }, 500),
     []
   );
+
+  // "Register again" on an expired name links here with ?name=<label>.
+  const [searchParams] = useSearchParams();
+  useEffect(() => {
+    const prefill = searchParams.get("name");
+    if (prefill) {
+      handleLabelChanged(prefill);
+    }
+    // Run once on mount; later edits come from the input.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const checkNameAvailable = async (label: string) => {
     const available = await isNameAvailable(label);

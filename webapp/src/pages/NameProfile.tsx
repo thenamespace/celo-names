@@ -7,6 +7,7 @@ import { useCeloIndexer } from "@/hooks/useCeloIndexer";
 import type { Name } from "@/types/indexer";
 import { ENV } from "@/constants/environment";
 import { truncateAddress } from "@/utils";
+import { isNameExpired } from "@/utils/expiry";
 import { RecordsTab } from "@/components/name-profile/RecordsTab";
 import { AddressesTab } from "@/components/name-profile/AddressesTab";
 import { OwnershipTab } from "@/components/name-profile/OwnershipTab";
@@ -152,6 +153,8 @@ function NameProfile() {
     return primaryName.toLowerCase() === nameData.full_name.toLowerCase();
   }, [primaryName, nameData?.full_name]);
 
+  const isExpired = nameData ? isNameExpired(nameData.expiry) : false;
+
   if (loading) {
     return (
       <div className="page">
@@ -271,10 +274,10 @@ function NameProfile() {
 
               <div className="profile-meta-row">
                 <div className="profile-meta-badges">
-                  <div className="meta-badge">
-                    <Calendar size={16} color="#6B7280" />
-                    <Text size="sm" weight="medium" color="gray">
-                      Expires {formatExpiry(nameData.expiry)}
+                  <div className={`meta-badge${isExpired ? " expired" : ""}`}>
+                    <Calendar size={16} color={isExpired ? "#EF4444" : "#6B7280"} />
+                    <Text size="sm" weight="medium" color={isExpired ? "red" : "gray"}>
+                      {isExpired ? "Expired" : "Expires"} {formatExpiry(nameData.expiry)}
                     </Text>
                   </div>
 
@@ -298,7 +301,7 @@ function NameProfile() {
                   </div>
                 </div>
 
-                {!isNameOwner && (
+                {!isNameOwner && !isExpired && (
                   <div className="profile-action-buttons">
                     <Button
                       variant="secondary"
@@ -313,7 +316,21 @@ function NameProfile() {
                 )}
               </div>
 
-              {isNameOwner && (
+              {/* An expired name can't be renewed on-chain (renew reverts
+                  with SubnameDoesNotExist), only registered again. */}
+              {isExpired && (
+                <div className="profile-actions-row">
+                  <Link to={`/?name=${encodeURIComponent(nameData.label)}`}>
+                    <Button variant="primary" className="profile-action-btn">
+                      <Text size="sm" weight="medium" color="black">
+                        {isNameOwner ? "Register again" : "Register"}
+                      </Text>
+                    </Button>
+                  </Link>
+                </div>
+              )}
+
+              {isNameOwner && !isExpired && (
                 <div className="profile-actions-row">
                   <Button
                     variant="secondary"
