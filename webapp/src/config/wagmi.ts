@@ -8,8 +8,8 @@ export const config = getDefaultConfig({
   projectId: '779581193f5c502d8f55e876b57c6122',
   chains: [celo, mainnet],
   transports: {
-    [celo.id]: ENV.ALCHEMY_TOKEN ? http(`https://celo-mainnet.g.alchemy.com/v2/${ENV.ALCHEMY_TOKEN}`) : http(),
-    [mainnet.id]: http(),
+    [celo.id]: http(`${ENV.RPC_URL}/rpc/${celo.id}`),
+    [mainnet.id]: http(`${ENV.RPC_URL}/rpc/${mainnet.id}`),
   },
   ssr: false, // If your dApp uses server side rendering (SSR)
 });
