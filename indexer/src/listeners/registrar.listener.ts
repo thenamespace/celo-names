@@ -16,8 +16,7 @@ export class RegistrarListener {
       const { number } = event.block;
       const { hash } = event.transaction;
 
-      await context.db.insert(registration).values({
-        id: node,
+      const values = {
         price_wei: price,
         tx_hash: hash,
         block_number: number,
@@ -26,7 +25,12 @@ export class RegistrarListener {
         block_timestamp: event.block.timestamp,
         payment_token: token,
         is_self_claim: false,
-      });
+      };
+
+      await context.db
+        .insert(registration)
+        .values({ id: node, ...values })
+        .onConflictDoUpdate(values);
     });
   }
 
@@ -36,8 +40,7 @@ export class RegistrarListener {
       const { number } = event.block;
       const { hash } = event.transaction;
 
-      await context.db.insert(registration).values({
-        id: node,
+      const values = {
         price_wei: 0n,
         tx_hash: hash,
         block_number: number,
@@ -46,7 +49,12 @@ export class RegistrarListener {
         block_timestamp: event.block.timestamp,
         payment_token: zeroAddress,
         is_self_claim: true,
-      });
+      };
+
+      await context.db
+        .insert(registration)
+        .values({ id: node, ...values })
+        .onConflictDoUpdate(values);
     });
   }
 }
