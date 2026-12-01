@@ -177,7 +177,7 @@ function MyNames() {
                             <div className={`meta-item expiry-${expiry.status}`}>
                               <Clock size={14} />
                               <Text weight="normal" color="gray">
-                                Expires {expiry.date}
+                                {expiry.status === 'expired' ? 'Expired' : 'Expires'} {expiry.date}
                               </Text>
                             </div>
                           </div>

@@ -5,6 +5,7 @@ import Button from "@components/Button";
 import TransferOwnershipModal from "@components/TransferOwnershipModal";
 import type { Name } from "@/types/indexer";
 import { truncateAddress } from "@/utils";
+import { isNameExpired } from "@/utils/expiry";
 import type { Address } from "viem";
 import { useAccount } from "wagmi";
 import { equalsIgnoreCase } from "@thenamespace/ens-components";
@@ -17,6 +18,7 @@ interface OwnershipTabProps {
 export function OwnershipTab({ nameData }: OwnershipTabProps) {
   const [showTransferModal, setShowTransferModal] = useState(false);
   const { address } = useAccount();
+  const isExpired = isNameExpired(nameData.expiry);
 
   const formatExpiry = (expiry: string) => {
     const expiryDate = new Date(parseInt(expiry) * 1000);
@@ -59,9 +61,9 @@ export function OwnershipTab({ nameData }: OwnershipTabProps) {
             <Calendar size={20} color="#6B7280" />
             <div className="ownership-info-content">
               <Text size="sm" weight="medium" color="gray">
-                Expires
+                {isExpired ? "Expired" : "Expires"}
               </Text>
-              <Text size="sm" weight="medium" color="black">
+              <Text size="sm" weight="medium" color={isExpired ? "red" : "black"}>
                 {formatExpiry(nameData.expiry)}
               </Text>
             </div>
@@ -74,7 +76,7 @@ export function OwnershipTab({ nameData }: OwnershipTabProps) {
         <Button 
           variant="primary" 
           className="action-button"
-          disabled={!equalsIgnoreCase(address || "", nameData.owner)}
+          disabled={isExpired || !equalsIgnoreCase(address || "", nameData.owner)}
           onClick={() => setShowTransferModal(true)}
         >
           <Text size="base" weight="medium" color="black">

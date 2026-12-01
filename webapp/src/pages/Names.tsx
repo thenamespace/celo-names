@@ -8,6 +8,7 @@ import { useCeloIndexer } from "@/hooks/useCeloIndexer";
 import type { Name } from "@/types/indexer";
 import "./Page.css";
 import "./Names.css";
+import { isNameExpired } from "@/utils/expiry";
 
 function MyNames() {
   const { address, isConnected } = useAccount();
@@ -30,11 +31,6 @@ function MyNames() {
   const formatExpiry = (expiry: string) => {
     const expiryDate = new Date(parseInt(expiry) * 1000);
     return expiryDate.toLocaleDateString();
-  };
-
-  const isExpired = (expiry: string) => {
-    const expiryDate = new Date(parseInt(expiry) * 1000);
-    return expiryDate < new Date();
   };
 
   const getRecordCount = (name: Name) => {
@@ -159,9 +155,9 @@ function MyNames() {
                         {name.full_name}
                       </Text>
                     </div>
-                    <div className={`status-badge ${isExpired(name.expiry) ? 'expired' : 'active'}`}>
+                    <div className={`status-badge ${isNameExpired(name.expiry) ? 'expired' : 'active'}`}>
                       <Text size="xs" weight="medium" color="white">
-                        {isExpired(name.expiry) ? 'Expired' : 'Active'}
+                        {isNameExpired(name.expiry) ? 'Expired' : 'Active'}
                       </Text>
                     </div>
                   </div>
