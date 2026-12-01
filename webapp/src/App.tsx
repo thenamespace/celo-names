@@ -9,6 +9,7 @@ import './App.css'
 import 'react-toastify/dist/ReactToastify.css'
 import '@components/Toast.css'
 import "@thenamespace/ens-components/index.css";
+import "./ens-components.css";
 
 function App() {
   return (

@@ -34,6 +34,15 @@ export function RecordsTab({ nameData }: RecordsTabProps) {
     return supported?.category === "social";
   });
 
+  // Any other key (ERC-8004 / ENSIP-25 / ENSIP-26 agent records, etc.).
+  // "short-bio" is excluded because it is already shown as the description.
+  const customRecords = textRecords.filter(
+    (record) =>
+      record.value.length > 0 &&
+      record.key !== "short-bio" &&
+      !supportedTexts.some((s) => s.key === record.key)
+  );
+
   // Get description/short-bio separately
   const description = textRecords.find(
     (r) => r.key === "description" || r.key === "short-bio"
@@ -183,8 +192,47 @@ export function RecordsTab({ nameData }: RecordsTabProps) {
         </div>
       )}
 
+      {/* Custom Records */}
+      {customRecords.length > 0 && (
+        <div className="records-group">
+          <Text
+            size="sm"
+            weight="medium"
+            color="gray"
+            className="records-group-label"
+          >
+            Custom records
+          </Text>
+          <div className="custom-records-list">
+            {customRecords.map((record) => (
+              <div key={record.key} className="custom-record-row">
+                <Text
+                  size="xs"
+                  weight="medium"
+                  color="gray"
+                  className="custom-record-key"
+                >
+                  {record.key}
+                </Text>
+                <CopyButton textToCopy={record.key} size={14} />
+                <Text
+                  size="sm"
+                  weight="normal"
+                  color="black"
+                  className="custom-record-value"
+                >
+                  {record.value}
+                </Text>
+                <CopyButton textToCopy={record.value} size={14} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {generalRecords.length === 0 &&
         socialRecords.length === 0 &&
+        customRecords.length === 0 &&
         !description && (
           <div className="empty-tab-state">
             <Text size="base" weight="normal" color="gray">
